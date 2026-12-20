@@ -3,6 +3,8 @@
 A small Python command-line tool to track daily expenses. Uses only the
 standard library (SQLite), so there is nothing to install.
 
+**Live web version:** https://abdallh-ahmed7.github.io/expense-tracker-cli/
+
 ## Usage
 
 ```bash
