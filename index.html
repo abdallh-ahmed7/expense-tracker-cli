@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متتبع المصاريف</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>متتبع المصاريف</h1>
+<p class="sub">نسخة ويب من أداة سطر الأوامر، بياناتك محفوظة في متصفحك.</p>
+<form id="add-form">
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="المبلغ" required>
+<input id="category" placeholder="التصنيف" required>
+<input id="note" placeholder="ملحوظة">
+<button>إضافة</button>
+</form>
+<section class="card"><h2>إجمالي الشهر</h2><p id="total" class="total">0 EGP</p><div id="report"></div></section>
+<section class="card"><h2>آخر المصاريف</h2><ul id="list"></ul></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
