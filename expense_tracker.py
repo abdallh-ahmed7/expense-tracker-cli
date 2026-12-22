@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Expense Tracker CLI - track daily spending with SQLite, no dependencies."""
-import argparse, sqlite3, sys
+import argparse, math, sqlite3, sys
 from datetime import date
 from pathlib import Path
 
@@ -17,6 +17,12 @@ def connect():
     return con
 
 def add(args):
+    if not math.isfinite(args.amount) or args.amount <= 0:
+        print("Error: amount must be greater than zero.", file=sys.stderr)
+        raise SystemExit(2)
+    if not args.category.strip():
+        print("Error: category must not be empty.", file=sys.stderr)
+        raise SystemExit(2)
     con = connect()
     con.execute("INSERT INTO expenses(amount,category,note,day) VALUES(?,?,?,?)",
                 (args.amount, args.category, args.note, args.day or date.today().isoformat()))
