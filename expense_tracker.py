@@ -50,15 +50,29 @@ def delete(args):
     cur = con.execute("DELETE FROM expenses WHERE id=?", (args.id,))
     con.commit(); print("Deleted." if cur.rowcount else "Not found.")
 
-def main():
+def positive_int(text):
+    """argparse type: only whole numbers above zero (a negative LIMIT in
+    SQLite silently means 'no limit', so it must never reach the query)."""
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a whole number: {text!r}")
+    if value <= 0:
+        raise argparse.ArgumentTypeError("must be greater than zero")
+    return value
+
+def build_parser():
     p = argparse.ArgumentParser(description="Track your daily expenses")
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add"); a.add_argument("amount", type=float); a.add_argument("category")
     a.add_argument("--note", default=""); a.add_argument("--day"); a.set_defaults(fn=add)
-    l = sub.add_parser("list"); l.add_argument("--limit", type=int, default=20); l.set_defaults(fn=list_expenses)
+    l = sub.add_parser("list"); l.add_argument("--limit", type=positive_int, default=20); l.set_defaults(fn=list_expenses)
     r = sub.add_parser("report"); r.add_argument("--month", default=date.today().strftime("%Y-%m")); r.set_defaults(fn=report)
     d = sub.add_parser("delete"); d.add_argument("id", type=int); d.set_defaults(fn=delete)
-    args = p.parse_args(); args.fn(args)
+    return p
+
+def main():
+    args = build_parser().parse_args(); args.fn(args)
 
 if __name__ == "__main__":
     main()
